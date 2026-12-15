@@ -8,12 +8,12 @@ lógica de cálculo. Componentes de UI ficam nos aplicativos consumidores.
 
 ## Calculadoras incluídas
 
-| Família                  | Calculadoras                                                              |
-| ------------------------ | ------------------------------------------------------------------------- |
-| **PhenoAge**             | Idade biológica (Levine et al. 2018)                                      |
-| **BrDMrisc**             | Risco de diabetes tipo 2 (Bracco et al. 2023)                             |
-| **Derivados**            | HOMA-IR, VLDL, eAG, IMC                                                   |
-| **Índices** (`/indices`) | FIB-4, APRI, FLI, AIP, Castelli I/II, ASCVD, TyG, HOMA-IR, eGFR, SII, NLR |
+| Família                  | Calculadoras                                                                                                   |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| **PhenoAge**             | Idade biológica (Levine et al. 2018)                                                                           |
+| **BrDMrisc**             | Risco de diabetes tipo 2 (Bracco et al. 2023)                                                                  |
+| **Derivados**            | HOMA-IR, VLDL, eAG, IMC                                                                                        |
+| **Índices** (`/indices`) | FIB-4, APRI, FLI, AIP, Castelli I/II, ASCVD, PREVENT, RCEst, TyG, HOMA-IR, síndrome metabólica, eGFR, SII, NLR |
 
 ## Instalação
 
@@ -52,6 +52,24 @@ das demais famílias:
 ```ts
 import { CALCULATOR_REGISTRY, DOMAIN_LABELS } from '@precisa-saude/calculadoras-clinicas/indices';
 ```
+
+Para a relação cintura/estatura em adultos (`whtr`), passe `biomarkers: {}`
+e `userInputs: { waist: 85, height: 170 }` em centímetros. O resultado
+é 0,50, no limite de triagem. A classificação usa o valor sem arredondamento.
+
+O módulo `/indices` também exporta funções com múltiplos resultados:
+`calculatePrevent` (riscos em %, segundo argumento opcional `{ hba1c, uacr }`
+em % e mg/g, idade equivalente sempre pelo modelo básico),
+`classifyKidney`, `calculateKFRE` (DRC confirmada, calibração fora da América
+do Norte), `metabolicCriteria`, `calculateNonHdl` e `referenceChange` (RCV
+simétrico bilateral de 95%). Use `ckmAge`, `normalizedImmuneScore` e
+`immuneAlerts` somente para pesquisa. Esses protótipos não integram as faixas
+de risco clínico.
+
+O registro inclui `prevent` (risco de doença cardiovascular total em 10 anos,
+com a TFGe estimada pela creatinina) e `metabolic-syndrome` (critérios
+presentes, de 0 a 5, com a glicemia tratada como de jejum). Os dois pedem
+respostas em `userInputs`, listadas em `userInputFields`.
 
 > **Nota:** as definições de índices não carregam ícones ou strings de UI — a
 > camada de apresentação reanexa ícones e cores no aplicativo consumidor.

@@ -4,11 +4,13 @@ import {
   calculateASCVD,
   calculateCastelliI,
   calculateCastelliII,
+  calculateWHtR,
 } from './formulas/cardiovascular';
 import { calculateNLR, calculateSII } from './formulas/inflammation';
 import { calculateHOMAIR, calculateTyG } from './formulas/insulin-resistance';
 import { calculateEGFR } from './formulas/kidney';
 import { calculateAPRI, calculateFIB4, calculateFLI } from './formulas/liver';
+import { metabolicSyndrome, prevent, waistField } from './prevention-registry';
 import { RECOMMENDATIONS } from './recommendations';
 import { REFERENCES } from './references';
 import type { CalculatorDefinition, RiskZone } from './types';
@@ -76,20 +78,41 @@ const fli: CalculatorDefinition = {
     { color: 'amber', label: 'Indeterminado', level: 'moderate', max: 60, min: 30 },
     { color: 'red', label: 'Indica', level: 'high', max: 100, min: 60 },
   ],
+  userInputFields: [waistField],
+};
+
+// --- Cardiovascular Risk ---
+
+const whtr: CalculatorDefinition = {
+  calculate: calculateWHtR,
+  description: 'Triagem de risco cardiometabólico em adultos pela medida da cintura',
+  detail: DETAILS['whtr']!,
+  domain: 'cardiovascular',
+  formatValue: (v) =>
+    v < 0.5 && v.toFixed(2) === '0.50' ? '< 0,50' : v.toFixed(2).replace('.', ','),
+  formula: 'Cintura (cm) / Altura (cm)',
+  id: 'whtr',
+  name: 'Relação cintura/estatura',
+  recommendations: RECOMMENDATIONS['whtr']!,
+  references: REFERENCES['whtr']!,
+  requiredBiomarkers: [],
+  riskZones: [
+    { color: 'emerald', label: 'Abaixo de 0,50', level: 'low', max: 0.5, min: 0 },
+    { color: 'amber', label: 'A partir de 0,50', level: 'moderate', max: Infinity, min: 0.5 },
+  ],
   userInputFields: [
+    { ...waistField },
     {
-      key: 'waist',
-      label: 'Circunferência abdominal',
-      max: 200,
-      min: 40,
-      placeholder: 'Ex: 85',
+      key: 'height',
+      label: 'Altura',
+      max: 275,
+      min: 50,
+      placeholder: 'Ex: 170',
       type: 'number',
       unit: 'cm',
     },
   ],
 };
-
-// --- Cardiovascular Risk ---
 
 const aip: CalculatorDefinition = {
   biomarkerDirections: { HDL: -1, Triglycerides: 1 },
@@ -341,9 +364,12 @@ export const CALCULATOR_REGISTRY: CalculatorDefinition[] = [
   castelliI,
   castelliII,
   ascvd,
+  prevent,
+  whtr,
   // Insulin Resistance
   tyg,
   homaIr,
+  metabolicSyndrome,
   // Kidney
   egfr,
   // Inflammation

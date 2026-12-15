@@ -6,7 +6,6 @@ export const RECOMMENDATIONS: Readonly<Record<string, readonly string[]>> = {
     'Incluir fibras solúveis na dieta (aveia, leguminosas, frutas com casca)',
     'Reduzir ou eliminar consumo de álcool, que eleva diretamente os triglicerídeos',
   ],
-
   apri: [
     'Evitar consumo excessivo de álcool, principal causa de lesão hepática',
     'Manter peso saudável — esteatose hepática é reversível com perda de 5-10% do peso',
@@ -93,5 +92,10 @@ export const RECOMMENDATIONS: Readonly<Record<string, readonly string[]>> = {
     'Incluir fibras e gorduras saudáveis nas refeições para moderar resposta glicêmica',
     'Manter peso saudável — perda de peso melhora simultaneamente glicemia e triglicerídeos',
     'Limitar consumo de álcool, que eleva triglicerídeos e prejudica metabolismo glicídico',
+  ],
+
+  whtr: [
+    'Meça a cintura no ponto médio entre a última costela e o topo do osso do quadril. Mantenha a fita horizontal, sem apertar, e leia a medida após soltar o ar normalmente.',
+    'Se a relação for igual ou maior que 0,50, converse com a equipe de saúde sobre seus outros fatores de risco.',
   ],
 };
