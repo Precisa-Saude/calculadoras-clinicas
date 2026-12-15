@@ -160,6 +160,10 @@ it('reproduces the CKM and wearable plateaus', () => {
     50,
   );
   expect(ckmAge(50, 3, 95, 2, { ...device, sleep: 25 })).toBeNull();
+  // Entradas negativas ou nulas não são medidas válidas
+  expect(ckmAge(-50, 3, 95, 2)).toBeNull();
+  expect(ckmAge(50, 3, 95, -2)).toBeNull();
+  expect(ckmAge(50, 0, 95, 2)).toBeNull();
 });
 
 describe('calculadoras do registro para PREVENT e síndrome metabólica', () => {
@@ -300,6 +304,9 @@ describe('índice imunológico normalizado (NIS)', () => {
   it('usa a faixa do sexo e exige hematócrito em fração e valores válidos', () => {
     expect(normalizedImmuneScore('F', at('M', 0))).toBeLessThan(10);
     expect(normalizedImmuneScore('M', { ...example, hct: 44 })).toBeNull();
+    // O hematócrito é uma fração: 1 ainda é aceito, acima disso veio em porcentagem
+    expect(normalizedImmuneScore('M', { ...example, hct: 1 })).not.toBeNull();
+    expect(normalizedImmuneScore('M', { ...example, hct: 1.01 })).toBeNull();
     expect(normalizedImmuneScore('M', { ...example, basophils: NaN })).toBeNull();
     expect(immuneAlerts('M', { ...example, basophils: NaN })).toBeNull();
   });
