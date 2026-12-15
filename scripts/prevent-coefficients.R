@@ -1,5 +1,8 @@
 # Run from the repository root with Rscript --vanilla scripts/prevent-coefficients.R.
 # Numerical tables only. Source: Khan et al., doi:10.1161/CIRCULATIONAHA.123.067626.
+# To move to a newer preventr: change the commit in `src`, download that file,
+# replace the SHA-256 below with its hash, rerun, and check that the package
+# tests still reproduce the published example.
 src <- "https://raw.githubusercontent.com/martingmayer/preventr/31e742cdd569eff26d65acfd9b136057633123da/R/sysdata.rda"
 p <- tempfile()
 download.file(src, p, quiet=TRUE)
