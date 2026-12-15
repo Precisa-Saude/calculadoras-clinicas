@@ -1,3 +1,9 @@
+## [1.3.0](https://github.com/Precisa-Saude/calculadoras-clinicas/compare/v1.2.1...v1.3.0) (2026-12-15)
+
+### Features
+
+* **calculadoras:** adiciona RCEst, PREVENT, critérios metabólicos e índices renais ([#18](https://github.com/Precisa-Saude/calculadoras-clinicas/issues/18)) ([c4b31cb](https://github.com/Precisa-Saude/calculadoras-clinicas/commit/c4b31cbd8315b332ce9ae6c70202a2d1160bbb09))
+
 ## [1.2.1](https://github.com/Precisa-Saude/calculadoras-clinicas/compare/v1.2.0...v1.2.1) (2026-11-19)
 
 ### Bug Fixes
