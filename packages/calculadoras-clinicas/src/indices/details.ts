@@ -1,6 +1,5 @@
 export const DETAILS: Record<string, string> = {
   aip: 'O Índice Aterogênico do Plasma (AIP) é a razão logarítmica entre triglicerídeos e colesterol HDL, servindo como marcador substituto para partículas LDL pequenas e densas — o subtipo mais aterogênico. Correlaciona-se com o tamanho das partículas LDL, cuja medição direta é cara e pouco acessível. Validado em múltiplas populações, incluindo coortes latino-americanas. O AIP é particularmente útil no contexto de síndrome metabólica e diabetes, pois captura risco cardiovascular que o LDL-C isolado pode não detectar.',
-
   apri: 'O APRI (AST to Platelet Ratio Index) é um marcador simples de fibrose hepática que complementa o FIB-4. Originalmente validado para hepatite C, hoje é amplamente utilizado como triagem geral de fibrose. A OMS recomenda o APRI em contextos com recursos limitados onde a elastografia não está disponível — diretamente relevante para grande parte do sistema de saúde brasileiro. Requer apenas dois valores laboratoriais (AST e contagem de plaquetas), tornando-o um dos índices mais acessíveis para avaliação hepática.',
 
   ascvd:
@@ -21,9 +20,17 @@ export const DETAILS: Record<string, string> = {
   'homa-ir':
     'O HOMA-IR (Homeostatic Model Assessment for Insulin Resistance) é o padrão de referência para estimar resistência à insulina a partir de exames de sangue em jejum. Universalmente reconhecido em pesquisa clínica e na prática médica. Complementa o Índice TyG — mostre HOMA-IR quando a insulina está no painel, TyG quando não está. Um estudo de Geloneze et al. (2006) em coorte brasileira estabeleceu HOMA-IR ≥ 2,71 como ponto de corte para resistência à insulina na população brasileira, alinhado ao limiar geral de ≥ 3,0 usado internacionalmente.',
 
+  'metabolic-syndrome':
+    'A síndrome metabólica reúne alterações que costumam aparecer juntas e aumentam o risco de doença cardiovascular e de diabetes tipo 2. O consenso harmonizado de 2009 considera cinco critérios: cintura, pressão arterial, glicemia de jejum, triglicerídeos e HDL. O uso de remédio para pressão, glicemia, triglicerídeos ou HDL conta como critério presente. Três ou mais critérios indicam a necessidade de avaliação clínica. A referência de cintura adotada para a América do Sul é 80 cm para mulheres e 90 cm para homens. O cálculo considera a glicemia como medida em jejum.',
+
   nlr: 'A Razão Neutrófilos-Linfócitos (NLR) é o marcador inflamatório mais simples e estudado derivado do hemograma, com mais de 10.000 citações no PubMed. NLR elevado reflete o equilíbrio entre respostas imunes inata (neutrófilos) e adaptativa (linfócitos), sendo um preditor validado de desfechos adversos em diversas condições — oncologia, cardiologia, doenças infecciosas e pesquisa metabólica. A tendência ao longo do tempo é mais significativa que uma única leitura, e doenças agudas ou infecções recentes podem elevar transitoriamente estes valores.',
+
+  prevent:
+    'O PREVENT, da American Heart Association, estima a chance de um primeiro evento cardiovascular em 10 anos em adultos de 30 a 79 anos sem doença cardiovascular conhecida. O valor mostrado é o risco de doença cardiovascular total, que soma doença aterosclerótica e insuficiência cardíaca. O modelo usa idade, sexo, colesterol total, HDL, pressão sistólica, IMC, filtração renal, diabetes, tabagismo e uso de remédio para pressão e de estatina. Foi desenvolvido com dados dos Estados Unidos. No ELSA-Brasil, superestimou o risco aterosclerótico, sobretudo em mulheres.',
 
   sii: 'O Índice Imuno-Inflamatório Sistêmico (SII) é um marcador composto de inflamação derivado do hemograma completo, combinando plaquetas, neutrófilos e linfócitos. Prediz eventos cardiovasculares, prognóstico oncológico, mortalidade por todas as causas e síndrome metabólica. Publicado extensivamente desde 2014 com base de evidências em rápido crescimento. Todos os valores de entrada vêm do hemograma completo com diferencial, o exame laboratorial mais comumente solicitado no Brasil.',
 
   tyg: 'O Índice TyG (Triglyceride-Glucose) é um marcador substituto de resistência à insulina que não requer dosagem de insulina — crucial porque muitos painéis laboratoriais básicos brasileiros (check-up básico) incluem glicemia de jejum e triglicerídeos, mas não insulina de jejum. O TyG foi validado contra o padrão-ouro (clamp euglicêmico) e HOMA-IR em múltiplos estudos, com valores de AUROC entre 0,75 e 0,85 para detecção de resistência à insulina. Inclui validação específica em coorte brasileira por da Silva et al. (2019).',
+
+  whtr: 'A relação cintura/estatura compara a medida da cintura com a altura. Em adultos, uma cintura igual ou maior que a metade da altura pode indicar maior risco cardiometabólico. Essa medida sozinha não confirma uma doença.',
 };

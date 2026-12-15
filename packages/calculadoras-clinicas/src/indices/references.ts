@@ -139,6 +139,16 @@ export const REFERENCES: Record<string, ScientificReference[]> = {
       year: 2006,
     },
   ],
+  'metabolic-syndrome': [
+    {
+      authors: 'Alberti KGMM, Eckel RH, Grundy SM, et al.',
+      doi: '10.1161/CIRCULATIONAHA.109.192644',
+      journal: 'Circulation',
+      title:
+        'Harmonizing the metabolic syndrome: a joint interim statement of the International Diabetes Federation Task Force on Epidemiology and Prevention; National Heart, Lung, and Blood Institute; American Heart Association; World Heart Federation; International Atherosclerosis Society; and International Association for the Study of Obesity',
+      year: 2009,
+    },
+  ],
   nlr: [
     {
       authors: 'Forget P, Khalifa C, Defour JP, et al.',
@@ -152,6 +162,23 @@ export const REFERENCES: Record<string, ScientificReference[]> = {
       journal: 'Scientific Reports',
       title: 'Neutrophil-to-lymphocyte ratio and mortality in the United States general population',
       year: 2021,
+    },
+  ],
+  prevent: [
+    {
+      authors: 'Khan SS, Matsushita K, Sang Y, et al.',
+      doi: '10.1161/CIRCULATIONAHA.123.067626',
+      journal: 'Circulation',
+      title: "Development and Validation of the American Heart Association's PREVENT Equations",
+      year: 2024,
+    },
+    {
+      authors: 'Ndumele CE, et al.',
+      doi: '10.1161/CIR.0000000000001453',
+      journal: 'Circulation',
+      title:
+        '2026 AHA/ACC/ADA/ASN Guideline for the Prevention, Detection, Evaluation, and Management of Cardiovascular-Kidney-Metabolic Syndrome',
+      year: 2026,
     },
   ],
   sii: [
@@ -186,6 +213,16 @@ export const REFERENCES: Record<string, ScientificReference[]> = {
       title:
         'Triglyceride-glucose index is associated with symptomatic coronary artery disease with type 2 diabetes mellitus in Brazilian patients',
       year: 2019,
+    },
+  ],
+  whtr: [
+    {
+      authors: 'Castanheira M, et al.',
+      doi: '10.1017/S136898001700338X',
+      journal: 'Public Health Nutrition',
+      title:
+        'Predicting cardiometabolic disturbances from waist-to-height ratio: findings from the Brazilian Longitudinal Study of Adult Health (ELSA-Brasil) baseline',
+      year: 2018,
     },
   ],
 };

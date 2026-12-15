@@ -1,5 +1,15 @@
 import type { CalculatorInputs } from '../types';
 
+/** Relação cintura/estatura em adultos. As duas medidas devem estar em cm. */
+export const calculateWHtR = ({ userInputs }: CalculatorInputs): number | null => {
+  const { height, waist } = userInputs ?? {};
+  if (typeof waist !== 'number' || typeof height !== 'number' || waist <= 0 || height <= 0) {
+    return null;
+  }
+  const ratio = waist / height;
+  return Number.isFinite(ratio) && ratio > 0 ? ratio : null;
+};
+
 /**
  * Atherogenic Index of Plasma (AIP).
  * Dobiášová M, Frohlich J. Clinical Biochemistry 2001;34(7):583–588.
